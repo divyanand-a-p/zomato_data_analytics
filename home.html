@@ -1,0 +1,733 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zomato-like App</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #fff7f7;
+            color: #262626;
+        }
+
+        header {
+            background: linear-gradient(135deg, #e54b4b, #b91c35);
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 24px;
+            margin: 0;
+        }
+
+        .cart-counter {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 45px 20px 30px;
+        }
+
+        .hero span {
+            background: #ffe1e1;
+            color: #d93646;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .hero h2 {
+            font-size: clamp(28px, 5vw, 42px);
+            margin: 20px 0 10px;
+        }
+
+        .hero p {
+            color: #777;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .section-heading {
+            font-size: 24px;
+            margin-bottom: 22px;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .dish-item {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .dish-item:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(229, 75, 75, 0.15);
+        }
+
+        .dish-image {
+            position: relative;
+            height: 210px;
+            background: #f3e5df;
+            overflow: hidden;
+        }
+
+        .dish-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .dish-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #e54b4b;
+            color: white;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .dish-content {
+            padding: 20px;
+        }
+
+        .dish-content label {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .dish-content p {
+            font-size: 14px;
+            color: #777;
+            line-height: 1.6;
+            min-height: 45px;
+        }
+
+        .dish-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .quantity-text {
+            font-size: 13px;
+            color: #777;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid #e54b4b;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff5f5;
+        }
+
+        .quantity-control button {
+            background: transparent;
+            border: none;
+            color: #e54b4b;
+            width: 35px;
+            height: 38px;
+            font-size: 22px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .quantity-control button:hover {
+            background: #e54b4b;
+            color: white;
+        }
+
+        .quantity-control input {
+            width: 38px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            font-weight: bold;
+            outline: none;
+            appearance: textfield;
+            -moz-appearance: textfield;
+        }
+
+        input::-webkit-inner-spin-button,
+        input::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .checkout {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            margin-top: 35px;
+            padding: 28px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .checkout h2 {
+            margin-top: 0;
+        }
+
+        .checkout label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        #address {
+            width: 100%;
+            min-height: 100px;
+            padding: 15px;
+            font-family: inherit;
+            font-size: 15px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            resize: vertical;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        #address:focus {
+            border-color: #e54b4b;
+            box-shadow: 0 0 0 3px #ffe4e4;
+        }
+
+        .order-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-top: 10px;
+        }
+
+        .order-summary span {
+            color: #777;
+        }
+
+        .order-summary strong {
+            font-size: 20px;
+        }
+
+        .button {
+            width: 100%;
+            padding: 17px;
+            background: linear-gradient(135deg, #e54b4b, #d32f45);
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .button:hover {
+            box-shadow: 0 6px 20px rgba(229, 75, 75, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .delivery-note {
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        footer {
+            background: #222;
+            color: #ccc;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+            font-size: 13px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translate(-50%, 150px);
+            background: #222;
+            color: white;
+            padding: 16px 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px #0003;
+            opacity: 0;
+            transition: 0.35s;
+            z-index: 1000;
+            text-align: center;
+            width: max-content;
+            max-width: 90%;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .toast.success {
+            background: #16803c;
+        }
+
+        .toast.error {
+            background: #c62828;
+        }
+
+        @media (max-width: 800px) {
+            .menu {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .menu {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 19px;
+            }
+
+            .dish-image {
+                height: 220px;
+            }
+
+            .checkout {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🍴 Zomato-like App</h1>
+
+        <div class="cart-counter">
+            🛒 Cart (<span id="cart-count">0</span>)
+        </div>
+    </header>
+
+    <section class="hero">
+        <span>GOOD FOOD. GOOD MOOD.</span>
+
+        <h2>Hungry? We've got you covered.</h2>
+
+        <p>
+            Your favourite dishes, just a few clicks away.
+        </p>
+    </section>
+
+    <div class="container">
+
+        <h2 class="section-heading">
+            🔥 Order Your Favorite Dishes!
+        </h2>
+
+        <form action="/place_order" method="POST" id="order-form">
+
+            <div class="menu">
+
+                <!-- Biriyani -->
+
+                <div class="dish-item">
+
+                    <div class="dish-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=600&auto=format&fit=crop"
+                            alt="Biriyani"
+                        >
+                        <span class="tag">🔥 Bestseller</span>
+                    </div>
+
+                    <div class="dish-content">
+
+                        <label for="biriyani_quantity">
+                            Biriyani
+                        </label>
+
+                        <p>
+                            Aromatic rice cooked with rich spices
+                            and delicious flavours.
+                        </p>
+
+                        <div class="dish-bottom">
+
+                            <span class="quantity-text">
+                                Quantity
+                            </span>
+
+                            <div class="quantity-control">
+
+                                <button type="button"
+                                    onclick="changeQuantity('biriyani_quantity', -1)">
+                                    −
+                                </button>
+
+                                <input type="number"
+                                    id="biriyani_quantity"
+                                    name="biriyani_quantity"
+                                    value="0"
+                                    min="0"
+                                    readonly>
+
+                                <button type="button"
+                                    onclick="changeQuantity('biriyani_quantity', 1)">
+                                    +
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paneer -->
+
+                <div class="dish-item">
+
+                    <div class="dish-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&auto=format&fit=crop"
+                            alt="Paneer"
+                        >
+                        <span class="tag">🌱 Veg Special</span>
+                    </div>
+
+                    <div class="dish-content">
+
+                        <label for="paneer_quantity">
+                            Paneer
+                        </label>
+
+                        <p>
+                            Soft paneer prepared with a creamy,
+                            flavourful blend of Indian spices.
+                        </p>
+
+                        <div class="dish-bottom">
+
+                            <span class="quantity-text">
+                                Quantity
+                            </span>
+
+                            <div class="quantity-control">
+
+                                <button type="button"
+                                    onclick="changeQuantity('paneer_quantity', -1)">
+                                    −
+                                </button>
+
+                                <input type="number"
+                                    id="paneer_quantity"
+                                    name="paneer_quantity"
+                                    value="0"
+                                    min="0"
+                                    readonly>
+
+                                <button type="button"
+                                    onclick="changeQuantity('paneer_quantity', 1)">
+                                    +
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Butter Chicken -->
+
+                <div class="dish-item">
+
+                    <div class="dish-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600&auto=format&fit=crop"
+                            alt="Butter Chicken"
+                        >
+                        <span class="tag">⭐ Chef's Choice</span>
+                    </div>
+
+                    <div class="dish-content">
+
+                        <label for="butter_chicken_quantity">
+                            Butter Chicken
+                        </label>
+
+                        <p>
+                            Tender chicken in a rich, buttery
+                            tomato gravy that melts in your mouth.
+                        </p>
+
+                        <div class="dish-bottom">
+
+                            <span class="quantity-text">
+                                Quantity
+                            </span>
+
+                            <div class="quantity-control">
+
+                                <button type="button"
+                                    onclick="changeQuantity('butter_chicken_quantity', -1)">
+                                    −
+                                </button>
+
+                                <input type="number"
+                                    id="butter_chicken_quantity"
+                                    name="butter_chicken_quantity"
+                                    value="0"
+                                    min="0"
+                                    readonly>
+
+                                <button type="button"
+                                    onclick="changeQuantity('butter_chicken_quantity', 1)">
+                                    +
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Checkout -->
+
+            <div class="checkout">
+
+                <h2>🛵 Almost there!</h2>
+
+                <label for="address">
+                    Delivery Address:
+                </label>
+
+                <textarea
+                    id="address"
+                    name="address"
+                    placeholder="Enter your house number, street, area and landmark..."
+                    required></textarea>
+
+                <div class="order-summary">
+                    <span>Total items in your cart</span>
+                    <strong id="total-items">0 items</strong>
+                </div>
+
+                <button type="submit" class="button" id="order-button">
+                    Place Order →
+                </button>
+
+                <p class="delivery-note">
+                    ❤️ Delicious food is just an order away.
+                </p>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <footer>
+        <p>
+            &copy; 2024 Zomato-like App | All Rights Reserved
+        </p>
+        <p>Made with ❤️ for food lovers.</p>
+    </footer>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+
+        // Increase or decrease quantity
+
+        function changeQuantity(id, change) {
+
+            const input = document.getElementById(id);
+
+            let quantity = parseInt(input.value) || 0;
+
+            quantity = Math.max(0, quantity + change);
+
+            input.value = quantity;
+
+            updateCart();
+        }
+
+        // Calculate total cart items
+
+        function getTotalItems() {
+
+            const biriyani = Number(
+                document.getElementById("biriyani_quantity").value
+            );
+
+            const paneer = Number(
+                document.getElementById("paneer_quantity").value
+            );
+
+            const butterChicken = Number(
+                document.getElementById("butter_chicken_quantity").value
+            );
+
+            return biriyani + paneer + butterChicken;
+        }
+
+        // Update cart counter
+
+        function updateCart() {
+
+            const total = getTotalItems();
+
+            document.getElementById("cart-count").textContent = total;
+
+            document.getElementById("total-items").textContent =
+                total + (total === 1 ? " item" : " items");
+        }
+
+        // Show notification
+
+        let toastTimer;
+
+        function showToast(message, type) {
+
+            const toast = document.getElementById("toast");
+
+            clearTimeout(toastTimer);
+
+            toast.textContent = message;
+
+            toast.className = "toast show " + type;
+
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("show");
+            }, 4000);
+        }
+
+        // Submit order to Flask backend
+
+        document.getElementById("order-form")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                if (getTotalItems() === 0) {
+
+                    showToast(
+                        "🛒 Add some delicious food to your cart!",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                const address = document.getElementById("address");
+
+                if (!address.value.trim()) {
+
+                    showToast(
+                        "Please enter your delivery address.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                const button = document.getElementById("order-button");
+
+                button.disabled = true;
+                button.textContent = "Placing your order...";
+
+                try {
+
+                    const response = await fetch("/place_order", {
+                        method: "POST",
+                        body: new FormData(this)
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+
+                        showToast(
+                            "🎉 " + data.message,
+                            "success"
+                        );
+
+                        this.reset();
+
+                        updateCart();
+
+                    } else {
+
+                        showToast(
+                            data.error || "Unable to place order.",
+                            "error"
+                        );
+                    }
+
+                } catch (error) {
+
+                    showToast(
+                        "Unable to connect to the server.",
+                        "error"
+                    );
+
+                } finally {
+
+                    button.disabled = false;
+                    button.textContent = "Place Order →";
+                }
+            });
+
+        updateCart();
+
+    </script>
+
+</body>
+</html>

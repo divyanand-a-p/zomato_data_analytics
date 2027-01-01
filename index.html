@@ -1,0 +1,1466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Zomato-like App</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --red: #e54b4b;
+            --dark-red: #cc293e;
+            --background: #f8f8f8;
+            --text: #242424;
+            --muted: #888;
+            --border: #eeeeee;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        button, input, textarea {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* NAVBAR */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            max-width: 1350px;
+            margin: auto;
+            padding: 18px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            font-style: italic;
+            color: var(--red);
+        }
+
+        .cart-button {
+            background: var(--red);
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(110deg, #b91c35, #ed5555);
+            color: white;
+            padding: 55px 40px;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 650px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #ffffff25;
+            border: 1px solid #ffffff40;
+            border-radius: 30px;
+            padding: 8px 15px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 49px);
+            line-height: 1.2;
+            margin: 20px 0 15px;
+        }
+
+        .hero p {
+            color: #ffe5e5;
+            margin-bottom: 0;
+        }
+
+        .hero-decoration {
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%) rotate(-15deg);
+            font-size: 150px;
+            opacity: 0.18;
+        }
+
+        /* MAIN LAYOUT */
+
+        .container {
+            max-width: 1350px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 350px;
+            gap: 30px;
+            margin-top: 35px;
+            align-items: start;
+        }
+
+        .section-title {
+            font-size: 25px;
+            margin: 0 0 18px;
+        }
+
+        /* SEARCH AND FILTERS */
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            border: 1px solid #e5e5e5;
+            padding: 13px 18px;
+            border-radius: 12px;
+        }
+
+        .search-box input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .filter {
+            border: 1px solid #ddd;
+            background: white;
+            color: #666;
+            border-radius: 25px;
+            padding: 9px 18px;
+            transition: 0.2s;
+        }
+
+        .filter.active {
+            background: var(--red);
+            border-color: var(--red);
+            color: white;
+        }
+
+        /* FOOD CARDS */
+
+        .dish-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .dish-item {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .dish-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px #0000000d;
+        }
+
+        .image-container {
+            height: 185px;
+            position: relative;
+            overflow: hidden;
+            background: #f2e6df;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .dish-item:hover img {
+            transform: scale(1.07);
+        }
+
+        .food-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .dish-content {
+            padding: 16px;
+        }
+
+        .dish-type {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .veg {
+            color: #16803c;
+        }
+
+        .non-veg {
+            color: #b91c35;
+        }
+
+        .dish-content h3 {
+            font-size: 18px;
+            margin: 8px 0;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            min-height: 62px;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 11px;
+            background: #fff2f2;
+            color: var(--red);
+            border: 1px solid var(--red);
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .add-to-cart:hover {
+            background: var(--red);
+            color: white;
+        }
+
+        .add-to-cart.added {
+            background: #16803c;
+            border-color: #16803c;
+            color: white;
+        }
+
+        /* CART */
+
+        .cart {
+            background: white;
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            position: sticky;
+            top: 100px;
+            scroll-margin-top: 100px;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h2 {
+            font-size: 21px;
+            margin: 0;
+        }
+
+        .clear-cart {
+            background: none;
+            border: none;
+            color: var(--red);
+            font-size: 12px;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 30px 10px;
+            color: var(--muted);
+        }
+
+        .empty-cart .emoji {
+            font-size: 48px;
+        }
+
+        .empty-cart h3 {
+            font-size: 15px;
+            color: #555;
+        }
+
+        .empty-cart p {
+            font-size: 12px;
+        }
+
+        #cart-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .cart-item {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-item-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .cart-item-price {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .cart-item-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fff5f5;
+            border: 1px solid #ffd4d4;
+            border-radius: 8px;
+        }
+
+        .quantity-control button {
+            background: transparent;
+            color: var(--red);
+            border: none;
+            font-size: 18px;
+            width: 30px;
+            height: 30px;
+        }
+
+        .quantity-control span {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .remove-item {
+            border: none;
+            background: none;
+            color: #999;
+            font-size: 11px;
+        }
+
+        .remove-item:hover {
+            color: var(--red);
+        }
+
+        /* BILL */
+
+        .bill {
+            background: #f8f8f8;
+            padding: 16px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .bill h3 {
+            margin: 0 0 15px;
+            font-size: 14px;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .bill-total {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 15px;
+            border-top: 1px dashed #ccc;
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        /* ADDRESS */
+
+        .address-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        #address {
+            width: 100%;
+            min-height: 95px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+            resize: vertical;
+            font-size: 12px;
+        }
+
+        #address:focus {
+            border-color: var(--red);
+            box-shadow: 0 0 0 3px #ffe5e5;
+        }
+
+        .button {
+            background: var(--red);
+            color: white;
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .button:hover {
+            background: var(--dark-red);
+        }
+
+        .button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .secure-note {
+            text-align: center;
+            font-size: 10px;
+            color: #999;
+            margin-bottom: 0;
+        }
+
+        /* TOAST */
+
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translate(-50%, 100px);
+            opacity: 0;
+            background: #222;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px #0003;
+            transition: 0.3s;
+            z-index: 1000;
+            font-size: 13px;
+            max-width: 90%;
+            width: max-content;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .toast.success {
+            background: #16803c;
+        }
+
+        .toast.error {
+            background: #c62828;
+        }
+
+        /* SUCCESS POPUP */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: #0008;
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            width: 380px;
+            max-width: 100%;
+            padding: 35px;
+            border-radius: 25px;
+            text-align: center;
+            animation: popup 0.3s ease;
+        }
+
+        .success-icon {
+            width: 85px;
+            height: 85px;
+            margin: auto;
+            background: #e1f7e7;
+            color: #16803c;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 45px;
+        }
+
+        .modal p {
+            font-size: 13px;
+            color: #888;
+        }
+
+        @keyframes popup {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid #ffffff50;
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        #no-results {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+            margin-top: 30px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+
+            .dish-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 800px) {
+
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cart {
+                position: static;
+            }
+
+            .container {
+                padding: 18px;
+            }
+
+            .navbar {
+                padding: 15px 18px;
+            }
+
+            .hero {
+                padding: 35px 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .dish-list {
+                grid-template-columns: 1fr;
+            }
+
+            .image-container {
+                height: 220px;
+            }
+
+            .hero-decoration {
+                display: none;
+            }
+
+            .description {
+                min-height: auto;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header>
+        <div class="navbar">
+
+            <div class="logo">
+                Zomato-like App
+            </div>
+
+            <button class="cart-button"
+                onclick="scrollToCart()">
+
+                🛒 Cart (<span id="cart-count">0</span>)
+
+            </button>
+
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    YOUR HUNGER. OUR PRIORITY.
+                </span>
+
+                <h1>
+                    Life's too short<br>
+                    for boring food.
+                </h1>
+
+                <p>
+                    Discover delicious dishes and order your
+                    favourites in just a few clicks.
+                </p>
+
+            </div>
+
+            <div class="hero-decoration">🍔</div>
+
+        </section>
+
+        <div class="main-layout">
+
+            <!-- MENU SECTION -->
+
+            <section>
+
+                <h2 class="section-title">
+                    Order Your Favorite Dishes!
+                </h2>
+
+                <div class="search-box">
+                    🔍
+                    <input
+                        type="text"
+                        id="search"
+                        placeholder="Search for your favourite dish..."
+                        oninput="filterDishes()">
+                </div>
+
+                <div class="filters">
+
+                    <button class="filter active"
+                        onclick="setFilter('all', this)">
+                        All Menu
+                    </button>
+
+                    <button class="filter"
+                        onclick="setFilter('veg', this)">
+                        🟢 Veg
+                    </button>
+
+                    <button class="filter"
+                        onclick="setFilter('non-veg', this)">
+                        🔴 Non-Veg
+                    </button>
+
+                </div>
+
+                <div class="dish-list">
+
+                    <!-- BIRIYANI -->
+
+                    <div class="dish-item"
+                        data-name="Biriyani"
+                        data-category="non-veg">
+
+                        <div class="image-container">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=600&auto=format&fit=crop"
+                                alt="Biriyani">
+
+                            <span class="food-tag">
+                                🔥 Popular
+                            </span>
+
+                        </div>
+
+                        <div class="dish-content">
+
+                            <span class="dish-type non-veg">
+                                ● NON-VEG
+                            </span>
+
+                            <h3>Biriyani</h3>
+
+                            <p class="description">
+                                Aromatic rice cooked with rich
+                                spices and delicious flavours.
+                            </p>
+
+                            <div class="price">₹150</div>
+
+                            <button class="add-to-cart"
+                                data-item="Biriyani"
+                                data-price="150">
+
+                                Add to Cart +
+
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <!-- PANEER -->
+
+                    <div class="dish-item"
+                        data-name="Paneer"
+                        data-category="veg">
+
+                        <div class="image-container">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&auto=format&fit=crop"
+                                alt="Paneer">
+
+                            <span class="food-tag">
+                                🌱 Veg Special
+                            </span>
+
+                        </div>
+
+                        <div class="dish-content">
+
+                            <span class="dish-type veg">
+                                ● VEG
+                            </span>
+
+                            <h3>Paneer</h3>
+
+                            <p class="description">
+                                Soft paneer prepared with a
+                                flavourful blend of Indian spices.
+                            </p>
+
+                            <div class="price">₹100</div>
+
+                            <button class="add-to-cart"
+                                data-item="Paneer"
+                                data-price="100">
+
+                                Add to Cart +
+
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <!-- BUTTER CHICKEN -->
+
+                    <div class="dish-item"
+                        data-name="Butter Chicken"
+                        data-category="non-veg">
+
+                        <div class="image-container">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600&auto=format&fit=crop"
+                                alt="Butter Chicken">
+
+                            <span class="food-tag">
+                                ⭐ Chef's Choice
+                            </span>
+
+                        </div>
+
+                        <div class="dish-content">
+
+                            <span class="dish-type non-veg">
+                                ● NON-VEG
+                            </span>
+
+                            <h3>Butter Chicken</h3>
+
+                            <p class="description">
+                                Tender chicken cooked in a
+                                rich and buttery tomato gravy.
+                            </p>
+
+                            <div class="price">₹200</div>
+
+                            <button class="add-to-cart"
+                                data-item="Butter Chicken"
+                                data-price="200">
+
+                                Add to Cart +
+
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="no-results">
+                    <h3>No dishes found 😕</h3>
+                    <p>Try searching for something else.</p>
+                </div>
+
+            </section>
+
+            <!-- CART SECTION -->
+
+            <aside class="cart" id="cart">
+
+                <div class="cart-header">
+
+                    <h2>🛒 Your Cart</h2>
+
+                    <button class="clear-cart"
+                        onclick="clearCart()">
+                        Clear all
+                    </button>
+
+                </div>
+
+                <div class="empty-cart" id="empty-cart">
+
+                    <div class="emoji">🛍️</div>
+
+                    <h3>Your cart is empty</h3>
+
+                    <p>
+                        Add something delicious from the menu!
+                    </p>
+
+                </div>
+
+                <ul id="cart-list"></ul>
+
+                <!-- BILL DETAILS -->
+
+                <div class="bill">
+
+                    <h3>Bill Details</h3>
+
+                    <div class="bill-row">
+                        <span>Total items</span>
+                        <span id="total-quantity">0</span>
+                    </div>
+
+                    <div class="bill-row">
+                        <span>Item total</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+
+                    <div class="bill-total">
+                        <span>To Pay</span>
+                        <span id="total-price">₹0</span>
+                    </div>
+
+                </div>
+
+                <!-- DELIVERY ADDRESS -->
+
+                <label class="address-label" for="address">
+                    📍 Delivery Address:
+                </label>
+
+                <textarea
+                    id="address"
+                    placeholder="House number, street, area and landmark..."
+                    required></textarea>
+
+                <button onclick="placeOrder()"
+                    class="button"
+                    id="place-order-button">
+
+                    Place Order →
+
+                </button>
+
+                <p class="secure-note">
+                    ❤️ Fresh food, happy moments.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2024 Zomato-like App | All Rights Reserved
+    </footer>
+
+    <!-- NOTIFICATION -->
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- SUCCESS MODAL -->
+
+    <div class="modal-overlay" id="success-modal">
+
+        <div class="modal">
+
+            <div class="success-icon">✓</div>
+
+            <h2>Order Placed!</h2>
+
+            <p>
+                Your order has been submitted successfully.
+                Thank you for ordering with us!
+            </p>
+
+            <button class="button" onclick="closeModal()">
+                Continue Ordering
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        let cart = [];
+        let currentFilter = "all";
+        let toastTimer;
+        let isOrdering = false;
+
+        // ADD TO CART
+
+        document.querySelectorAll(".add-to-cart")
+            .forEach(button => {
+
+                button.addEventListener("click", function() {
+
+                    if (isOrdering) return;
+
+                    const itemName = this.dataset.item;
+                    const itemPrice = Number(this.dataset.price);
+
+                    const existingItem = cart.find(
+                        item => item.name === itemName
+                    );
+
+                    if (existingItem) {
+
+                        existingItem.quantity += 1;
+
+                    } else {
+
+                        cart.push({
+                            name: itemName,
+                            price: itemPrice,
+                            quantity: 1
+                        });
+
+                    }
+
+                    updateCart();
+
+                    showToast(
+                        itemName + " added to cart!",
+                        "success"
+                    );
+
+                    this.textContent = "✓ Added";
+                    this.classList.add("added");
+
+                    clearTimeout(this.resetTimer);
+
+                    this.resetTimer = setTimeout(() => {
+
+                        this.textContent = "Add to Cart +";
+                        this.classList.remove("added");
+
+                    }, 800);
+
+                });
+
+            });
+
+
+        // UPDATE CART
+
+        function updateCart() {
+
+            const cartList =
+                document.getElementById("cart-list");
+
+            const emptyCart =
+                document.getElementById("empty-cart");
+
+            cartList.innerHTML = "";
+
+            emptyCart.style.display =
+                cart.length === 0 ? "block" : "none";
+
+            let totalQuantity = 0;
+            let totalPrice = 0;
+
+            cart.forEach((item, index) => {
+
+                totalQuantity += item.quantity;
+
+                totalPrice += item.price * item.quantity;
+
+                const cartItem = document.createElement("li");
+
+                cartItem.className = "cart-item";
+
+                cartItem.innerHTML = `
+
+                    <div class="cart-item-top">
+
+                        <span class="cart-item-name">
+                            ${item.name}
+                        </span>
+
+                        <span class="cart-item-price">
+                            ₹${item.price * item.quantity}
+                        </span>
+
+                    </div>
+
+                    <div class="cart-item-bottom">
+
+                        <div class="quantity-control">
+
+                            <button onclick="changeQuantity(${index}, -1)">
+                                −
+                            </button>
+
+                            <span>${item.quantity}</span>
+
+                            <button onclick="changeQuantity(${index}, 1)">
+                                +
+                            </button>
+
+                        </div>
+
+                        <button class="remove-item"
+                            onclick="removeItem(${index})">
+
+                            Remove
+
+                        </button>
+
+                    </div>
+
+                `;
+
+                cartList.appendChild(cartItem);
+
+            });
+
+            document.getElementById("cart-count")
+                .textContent = totalQuantity;
+
+            document.getElementById("total-quantity")
+                .textContent = totalQuantity;
+
+            document.getElementById("subtotal")
+                .textContent = "₹" + totalPrice;
+
+            document.getElementById("total-price")
+                .textContent = "₹" + totalPrice;
+
+            document.getElementById("place-order-button")
+                .disabled = cart.length === 0 || isOrdering;
+
+        }
+
+
+        // CHANGE QUANTITY
+
+        function changeQuantity(index, change) {
+
+            if (isOrdering || !cart[index]) return;
+
+            cart[index].quantity += change;
+
+            if (cart[index].quantity <= 0) {
+
+                cart.splice(index, 1);
+
+            }
+
+            updateCart();
+
+        }
+
+
+        // REMOVE ITEM
+
+        function removeItem(index) {
+
+            if (isOrdering || !cart[index]) return;
+
+            cart.splice(index, 1);
+
+            updateCart();
+
+            showToast("Item removed from cart.");
+
+        }
+
+
+        // CLEAR CART
+
+        function clearCart() {
+
+            if (isOrdering || cart.length === 0) return;
+
+            cart = [];
+
+            updateCart();
+
+            showToast("Cart cleared.");
+
+        }
+
+
+        // SEARCH AND FILTER
+
+        function setFilter(category, button) {
+
+            currentFilter = category;
+
+            document.querySelectorAll(".filter")
+                .forEach(item => {
+
+                    item.classList.remove("active");
+
+                });
+
+            button.classList.add("active");
+
+            filterDishes();
+
+        }
+
+
+        function filterDishes() {
+
+            const search = document.getElementById("search")
+                .value.toLowerCase().trim();
+
+            let visibleCount = 0;
+
+            document.querySelectorAll(".dish-item")
+                .forEach(dish => {
+
+                    const name = dish.dataset.name.toLowerCase();
+
+                    const category = dish.dataset.category;
+
+                    const matchesSearch = name.includes(search);
+
+                    const matchesCategory =
+                        currentFilter === "all" ||
+                        category === currentFilter;
+
+                    const visible =
+                        matchesSearch && matchesCategory;
+
+                    dish.style.display =
+                        visible ? "block" : "none";
+
+                    if (visible) visibleCount++;
+
+                });
+
+            document.getElementById("no-results")
+                .style.display =
+                    visibleCount === 0 ? "block" : "none";
+
+        }
+
+
+        // SCROLL TO CART
+
+        function scrollToCart() {
+
+            document.getElementById("cart")
+                .scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+        }
+
+
+        // NOTIFICATION
+
+        function showToast(message, type = "") {
+
+            const toast = document.getElementById("toast");
+
+            clearTimeout(toastTimer);
+
+            toast.textContent = message;
+
+            toast.className = "toast show " + type;
+
+            toastTimer = setTimeout(() => {
+
+                toast.classList.remove("show");
+
+            }, 3000);
+
+        }
+
+
+        // CLOSE SUCCESS MODAL
+
+        function closeModal() {
+
+            document.getElementById("success-modal")
+                .classList.remove("show");
+
+        }
+
+
+        // PLACE ORDER
+        // Compatible with the original Flask app.py
+
+        async function placeOrder() {
+
+            if (isOrdering) return;
+
+            const address =
+                document.getElementById("address").value.trim();
+
+            if (cart.length === 0) {
+
+                showToast(
+                    "Please add items to your cart.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+            if (!address) {
+
+                showToast(
+                    "Please enter your delivery address.",
+                    "error"
+                );
+
+                document.getElementById("address").focus();
+
+                return;
+
+            }
+
+            // Get quantity of each dish
+
+            const biriyani = cart.find(
+                item => item.name === "Biriyani"
+            );
+
+            const paneer = cart.find(
+                item => item.name === "Paneer"
+            );
+
+            const butterChicken = cart.find(
+                item => item.name === "Butter Chicken"
+            );
+
+            // Send form data instead of JSON
+            // These names match your Python backend
+
+            const formData = new FormData();
+
+            formData.append(
+                "biriyani_quantity",
+                biriyani ? biriyani.quantity : 0
+            );
+
+            formData.append(
+                "paneer_quantity",
+                paneer ? paneer.quantity : 0
+            );
+
+            formData.append(
+                "butter_chicken_quantity",
+                butterChicken ? butterChicken.quantity : 0
+            );
+
+            formData.append("address", address);
+
+            const button =
+                document.getElementById("place-order-button");
+
+            isOrdering = true;
+
+            button.disabled = true;
+
+            document.getElementById("address").disabled = true;
+
+            button.innerHTML =
+                '<span class="spinner"></span> Placing Order...';
+
+            try {
+
+                const response = await fetch("/place_order", {
+
+                    method: "POST",
+                    body: formData
+
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.message) {
+
+                    cart = [];
+
+                    updateCart();
+
+                    document.getElementById("address").value = "";
+
+                    document.getElementById("success-modal")
+                        .classList.add("show");
+
+                } else {
+
+                    showToast(
+                        data.error || "Unable to place order.",
+                        "error"
+                    );
+
+                }
+
+            } catch (error) {
+
+                console.error(error);
+
+                showToast(
+                    "Unable to connect to the server.",
+                    "error"
+                );
+
+            } finally {
+
+                isOrdering = false;
+
+                document.getElementById("address").disabled = false;
+
+                button.textContent = "Place Order →";
+
+                updateCart();
+
+            }
+
+        }
+
+        updateCart();
+
+    </script>
+
+</body>
+</html>
